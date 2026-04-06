@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  link-site:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - ADMIN_PASSWORD=admin123
+    volumes:
+      # Persist database data
+      - ./data:/app/data
+    restart: unless-stopped
+    container_name: link-site
